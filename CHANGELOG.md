@@ -1,3 +1,8 @@
+## v1.5
+
+- create missing directories with user privilege before extracting
+  the archive as root, so that they remain writable by the user
+
 ## v1.4
 
 - uses actions/cache@v6 (Node.js 24 runtime)
