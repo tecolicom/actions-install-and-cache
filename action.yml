@@ -91,6 +91,14 @@ runs:
         then
             opt=-Pxz
             [[ $verbose == yes || $verbose == true ]] && opt+=v
+            # The archive contains only files, so missing directories
+            # would be created by root.  Create them with user privilege
+            # in advance, where possible, to keep them writable.
+            tar -tzf $archive | sed -n 's:/[^/]*$::p' | sort -u | \
+                while read -r dir
+                do
+                    mkdir -p "/$dir" 2> /dev/null || :
+                done
             sudo $tar -C / $opt -f $archive
         else
             echo "$archive is empty"

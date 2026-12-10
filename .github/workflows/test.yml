@@ -109,3 +109,31 @@ jobs:
           key: v2
       - run: ls -l /tmp/y
       - run: test "${{ steps.action.outputs.cache-hit }}" != true
+  owner-initial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        with:
+          cache: workflow
+          run: |
+            mkdir -p $HOME/owner-test/a/b
+            touch $HOME/owner-test/a/b/0
+          path: /home/runner/owner-test
+  owner-cached:
+    needs: owner-initial
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        id: action
+        with:
+          cache: workflow
+          run: |
+            mkdir -p $HOME/owner-test/a/b
+            touch $HOME/owner-test/a/b/0
+          path: /home/runner/owner-test
+      - run: test "${{ steps.action.outputs.cache-hit }}" == true
+      - run: |
+          ls -lR $HOME/owner-test
+          touch $HOME/owner-test/a/b/new
