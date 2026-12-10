@@ -1,3 +1,11 @@
+## v1.4
+
+- uses actions/cache@v6 (Node.js 24 runtime)
+- use OS release (ID, VERSION_ID) and architecture instead of kernel
+  information in the cache key hash, because hosted runners boot
+  various kernels.  Existing caches are rebuilt once.
+- show `uname -mrsv` output
+
 ## v1.3
 
 - use "--recursive-unlink" option if GNU tar is found

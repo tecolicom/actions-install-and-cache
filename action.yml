@@ -35,8 +35,15 @@ runs:
         case "${{ inputs.cache }}" in
             yes|workflow)
                 cache="${{ inputs.cache }}"
-                uname -mrs
-                hash=$( (uname -mrs ; cat <<< "$script" ; echo $directory) | \
+                os_seed() {
+                    uname -m
+                    if [ -r /etc/os-release ]
+                    then (. /etc/os-release; echo $ID $VERSION_ID)
+                    else uname -sr
+                    fi
+                }
+                uname -mrsv
+                hash=$( (os_seed; cat <<< "$script" ; echo $directory) | \
                         (md5sum||md5) | awk '{print $1}' )
                 key="${hash}${given_key:+-$given_key}"
                 [ "$cache" == 'workflow' ] && \
@@ -66,7 +73,7 @@ runs:
 
     - id: cache
       if: steps.setup.outputs.cache != 'no'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ${{ steps.setup.outputs.archive }}
         key:  ${{ steps.setup.outputs.key }}
