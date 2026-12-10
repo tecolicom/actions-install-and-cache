@@ -1,3 +1,7 @@
+## v1.3
+
+- use "--recursive-unlink" option if GNU tar is found
+
 ## v1.2.1
 
 - fix "verbose" flag behavior
