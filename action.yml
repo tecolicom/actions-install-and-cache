@@ -99,7 +99,14 @@ runs:
                 do
                     mkdir -p "/$dir" 2> /dev/null || :
                 done
-            sudo $tar -C / $opt -f $archive
+            if [[ $opt =~ v ]]
+            then
+                echo "::group::extract $archive"
+                sudo $tar -C / $opt -f $archive
+                echo "::endgroup::"
+            else
+                sudo $tar -C / $opt -f $archive
+            fi
         else
             echo "$archive is empty"
         fi

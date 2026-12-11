@@ -1,3 +1,7 @@
+## v1.6
+
+- group verbose extract output in the log
+
 ## v1.5
 
 - create missing directories with user privilege before extracting
